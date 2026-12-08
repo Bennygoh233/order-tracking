@@ -3,1131 +3,797 @@
 <html lang="zh-CN">
 
 <head>
-
-<meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
-
-<title>WU鉴名表｜订单查询</title>
-
-
-<style>
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, "Microsoft YaHei", sans-serif;
-    background: #f5f5f5;
-    color: #1c1c1c;
-}
-
-
-/* =========================
-   Header
-========================= */
-
-.brand-header {
-
-    position: relative;
-
-    background: #111;
-
-    color: white;
-
-    text-align: center;
-
-    padding: 32px 20px 28px;
-
-}
-
-
-.brand-name {
-
-    font-size: 32px;
-
-    font-weight: 700;
-
-    letter-spacing: 4px;
-
-    margin-bottom: 8px;
-
-}
-
-
-.brand-subtitle {
-
-    font-size: 12px;
-
-    letter-spacing: 3px;
-
-    color: #bbb;
-
-}
-
-
-
-/* =========================
-   Language Toggle
-========================= */
-
-.language-toggle {
-
-    position: absolute;
-
-    top: 18px;
-
-    right: 20px;
-
-    display: flex;
-
-    background: #2a2a2a;
-
-    border: 1px solid #444;
-
-    border-radius: 20px;
-
-    padding: 3px;
-
-}
-
-
-.lang-button {
-
-    border: none;
-
-    background: transparent;
-
-    color: #aaa;
-
-    padding: 7px 11px;
-
-    border-radius: 17px;
-
-    font-size: 12px;
-
-    cursor: pointer;
-
-}
-
-
-.lang-button.active {
-
-    background: white;
-
-    color: #111;
-
-}
-
-
-
-/* =========================
-   Main
-========================= */
-
-.container {
-
-    max-width: 560px;
-
-    margin: 30px auto;
-
-    padding: 0 18px 40px;
-
-}
-
-
-.card {
-
-    background: white;
-
-    border-radius: 18px;
-
-    padding: 30px 24px;
-
-    box-shadow:
-        0 6px 30px rgba(0,0,0,0.08);
-
-}
-
-
-h1 {
-
-    text-align: center;
-
-    margin: 0 0 10px;
-
-    font-size: 26px;
-
-}
-
-
-.subtitle {
-
-    text-align: center;
-
-    color: #777;
-
-    margin-bottom: 30px;
-
-    font-size: 14px;
-
-}
-
-
-
-/* =========================
-   Inputs
-========================= */
-
-label {
-
-    display: block;
-
-    margin-top: 18px;
-
-    margin-bottom: 8px;
-
-    font-weight: 600;
-
-    font-size: 14px;
-
-}
-
-
-input {
-
-    width: 100%;
-
-    padding: 14px 15px;
-
-    border: 1px solid #ddd;
-
-    border-radius: 10px;
-
-    font-size: 16px;
-
-    outline: none;
-
-}
-
-
-input:focus {
-
-    border-color: #111;
-
-}
-
-
-.input-hint {
-
-    margin-top: 6px;
-
-    font-size: 12px;
-
-    color: #999;
-
-}
-
-
-
-/* =========================
-   Button
-========================= */
-
-.search-button {
-
-    width: 100%;
-
-    margin-top: 25px;
-
-    padding: 15px;
-
-    border: none;
-
-    border-radius: 10px;
-
-    background: #111;
-
-    color: white;
-
-    font-size: 16px;
-
-    font-weight: 600;
-
-    cursor: pointer;
-
-}
-
-
-.search-button:hover {
-
-    opacity: 0.88;
-
-}
-
-
-
-/* =========================
-   Results
-========================= */
-
-#result {
-
-    margin-top: 28px;
-
-}
-
-
-.result-summary {
-
-    padding: 14px 16px;
-
-    margin-bottom: 16px;
-
-    background: #edf8f0;
-
-    color: #147a35;
-
-    border-radius: 10px;
-
-    font-weight: 700;
-
-}
-
-
-
-/* =========================
-   Individual Order
-========================= */
-
-.order-card {
-
-    border: 1px solid #e5e5e5;
-
-    border-radius: 14px;
-
-    padding: 20px;
-
-    margin-bottom: 18px;
-
-    background: #fafafa;
-
-}
-
-
-.order-card:last-child {
-
-    margin-bottom: 0;
-
-}
-
-
-.order-header {
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    gap: 10px;
-
-    margin-bottom: 14px;
-
-}
-
-
-.order-number {
-
-    font-size: 19px;
-
-    font-weight: 700;
-
-}
-
-
-.order-date {
-
-    font-size: 12px;
-
-    color: #888;
-
-}
-
-
-.row {
-
-    padding: 11px 0;
-
-    border-bottom: 1px solid #e8e8e8;
-
-}
-
-
-.label {
-
-    color: #777;
-
-    font-size: 12px;
-
-    margin-bottom: 5px;
-
-}
-
-
-.value {
-
-    font-size: 16px;
-
-    font-weight: 600;
-
-}
-
-
-
-/* =========================
-   Status
-========================= */
-
-.status {
-
-    display: inline-block;
-
-    padding: 7px 12px;
-
-    border-radius: 20px;
-
-    font-size: 13px;
-
-}
-
-
-.status.shipped {
-
-    background: #dff5e5;
-
-    color: #147a35;
-
-}
-
-
-.status.pending {
-
-    background: #fff1cf;
-
-    color: #875d00;
-
-}
-
-
-
-/* =========================
-   Tracking
-========================= */
-
-.tracking-section {
-
-    margin-top: 16px;
-
-    padding: 16px;
-
-    background: #fffaf0;
-
-    border: 1px solid #f0e1bd;
-
-    border-radius: 11px;
-
-}
-
-
-.tracking-title {
-
-    font-weight: 700;
-
-    margin-bottom: 5px;
-
-}
-
-
-.tracking-instruction {
-
-    color: #777;
-
-    font-size: 12px;
-
-    margin-bottom: 12px;
-
-}
-
-
-.tracking-link {
-
-    display: block;
-
-    text-align: center;
-
-    padding: 13px;
-
-    background: #111;
-
-    color: white;
-
-    text-decoration: none;
-
-    border-radius: 9px;
-
-    font-size: 14px;
-
-}
-
-
-.tracking-link:hover {
-
-    opacity: 0.85;
-
-}
-
-
-
-/* =========================
-   Error
-========================= */
-
-.error {
-
-    color: #b42318;
-
-    background: #fff1f0;
-
-    border-radius: 10px;
-
-    text-align: center;
-
-    padding: 15px;
-
-}
-
-
-
-/* =========================
-   Footer
-========================= */
-
-.footer {
-
-    text-align: center;
-
-    color: #999;
-
-    font-size: 12px;
-
-    margin-top: 25px;
-
-}
-
-
-
-/* =========================
-   Mobile
-========================= */
-
-@media (max-width: 600px) {
-
-    .brand-header {
-
-        padding-top: 65px;
-
-    }
-
-
-    .brand-name {
-
-        font-size: 27px;
-
-    }
-
-
-    .language-toggle {
-
-        top: 15px;
-
-        right: 15px;
-
-    }
-
-
-    .container {
-
-        margin-top: 20px;
-
-    }
-
-
-    .card {
-
-        padding: 25px 18px;
-
-    }
-
-
-    .order-header {
-
-        display: block;
-
-    }
-
-
-    .order-date {
-
-        margin-top: 5px;
-
-    }
-
-}
-
-</style>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WU鉴名表｜订单查询</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, "Microsoft YaHei", sans-serif;
+            background: #f5f5f5;
+            color: #1c1c1c;
+        }
+
+        /* 品牌区域 */
+
+        .brand-header {
+            position: relative;
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 65px 20px 30px;
+        }
+
+        .brand-name {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #bbb;
+        }
+
+        /* 语言切换 */
+
+        .language-toggle {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            display: flex;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 20px;
+            padding: 3px;
+        }
+
+        .lang-button {
+            border: none;
+            background: transparent;
+            color: #aaa;
+            padding: 7px 13px;
+            border-radius: 17px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .lang-button.active {
+            background: white;
+            color: #111;
+        }
+
+        /* 主页面 */
+
+        .container {
+            max-width: 560px;
+            margin: 30px auto;
+            padding: 0 18px 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px 24px;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0 0 10px;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* 输入框 */
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #111;
+        }
+
+        .input-hint {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* 查询按钮 */
+
+        .search-button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #111;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            opacity: 0.88;
+        }
+
+        .search-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* 查询结果 */
+
+        #result {
+            margin-top: 28px;
+        }
+
+        #result:empty {
+            margin-top: 0;
+        }
+
+        .result-summary {
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            background: #edf8f0;
+            color: #147a35;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        /* 独立订单卡片 */
+
+        .order-card {
+            border: 1px solid #e5e5e5;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 18px;
+            background: #fafafa;
+        }
+
+        .order-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .order-number {
+            font-size: 19px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .order-date {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .row {
+            padding: 11px 0;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .label {
+            color: #777;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            font-size: 16px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* 订单状态 */
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            background: #e9e9e9;
+            color: #555;
+        }
+
+        .status.shipped {
+            background: #dff5e5;
+            color: #147a35;
+        }
+
+        .status.pending {
+            background: #fff1cf;
+            color: #875d00;
+        }
+
+        /* 物流追踪区域 */
+
+        .tracking-section {
+            margin-top: 16px;
+            padding: 16px;
+            background: #fffaf0;
+            border: 1px solid #f0e1bd;
+            border-radius: 11px;
+        }
+
+        .tracking-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tracking-instruction {
+            color: #777;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .tracking-link {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 14px 10px;
+            background: #111;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .tracking-link:hover {
+            opacity: 0.85;
+        }
+
+        .tracking-link + .tracking-link {
+            margin-top: 10px;
+        }
+
+        .tracking-note {
+            text-align: center;
+            color: #888;
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        /* 错误提示 */
+
+        .error {
+            color: #b42318;
+            background: #fff1f0;
+            border-radius: 10px;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 15px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        /* 手机版 */
+
+        @media (max-width: 600px) {
+
+            .brand-name {
+                font-size: 27px;
+            }
+
+            .language-toggle {
+                top: 15px;
+                right: 15px;
+            }
+
+            .container {
+                margin-top: 20px;
+            }
+
+            .card {
+                padding: 25px 18px;
+            }
+
+            .order-header {
+                display: block;
+            }
+
+            .order-date {
+                margin-top: 5px;
+            }
+
+            .order-card {
+                padding: 16px;
+            }
+
+        }
+
+    </style>
 
 </head>
 
 
 <body>
 
+    <!-- 品牌 Header -->
 
-<!-- =========================
-     Header
-========================= -->
+    <div class="brand-header">
 
-<div class="brand-header">
+        <div class="language-toggle">
 
+            <button
+                type="button"
+                id="zhButton"
+                class="lang-button active"
+                onclick="changeLanguage('zh')">
+                中文
+            </button>
 
-    <div class="language-toggle">
+            <button
+                type="button"
+                id="enButton"
+                class="lang-button"
+                onclick="changeLanguage('en')">
+                EN
+            </button>
 
-        <button
-            id="zhButton"
-            class="lang-button active"
-            onclick="changeLanguage('zh')"
-        >
-            中文
-        </button>
+        </div>
 
+        <div class="brand-name">
+            WU鉴名表
+        </div>
 
-        <button
-            id="enButton"
-            class="lang-button"
-            onclick="changeLanguage('en')"
-        >
-            EN
-        </button>
+        <div class="brand-subtitle">
+            LUXURY WATCHES
+        </div>
 
     </div>
 
 
-    <!-- 店名不翻译 -->
+    <!-- 主页面 -->
 
-    <div class="brand-name">
-        WU鉴名表
+    <div class="container">
+
+        <div class="card">
+
+            <h1 id="pageTitle">
+                订单查询
+            </h1>
+
+            <div class="subtitle" id="pageSubtitle">
+                请输入您的姓名和手机号码查询订单状态
+            </div>
+
+            <form id="searchForm">
+
+                <label id="nameLabel" for="name">
+                    姓名
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    autocomplete="name"
+                    placeholder="请输入姓名"
+                >
+
+                <div class="input-hint" id="nameHint">
+                    无视大小写
+                </div>
+
+                <label id="phoneLabel" for="phone">
+                    手机号码
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    autocomplete="tel"
+                    placeholder="0123333333"
+                >
+
+                <div class="input-hint" id="phoneHint">
+                    格式：0123333333
+                </div>
+
+                <button
+                    type="submit"
+                    id="searchButton"
+                    class="search-button">
+                    查询订单
+                </button>
+
+            </form>
+
+            <div id="result" aria-live="polite"></div>
+
+        </div>
+
+        <div class="footer">
+            © 2026 WU鉴名表
+        </div>
+
     </div>
-
-
-    <div class="brand-subtitle">
-        LUXURY WATCHES
-    </div>
-
-
-</div>
-
-
-
-<!-- =========================
-     Main
-========================= -->
-
-<div class="container">
-
-
-<div class="card">
-
-
-    <h1 id="pageTitle">
-        订单查询
-    </h1>
-
-
-    <div
-        id="pageSubtitle"
-        class="subtitle"
-    >
-        请输入您的姓名和手机号码查询订单状态
-    </div>
-
-
-
-    <!-- Name -->
-
-    <label id="nameLabel">
-        姓名
-    </label>
-
-
-    <input
-        id="name"
-        type="text"
-        placeholder="请输入姓名"
-    >
-
-
-    <div
-        id="nameHint"
-        class="input-hint"
-    >
-        无视大小写
-    </div>
-
-
-
-    <!-- Phone -->
-
-    <label id="phoneLabel">
-        手机号码
-    </label>
-
-
-    <input
-        id="phone"
-        type="tel"
-        placeholder="0123333333"
-    >
-
-
-    <div
-        id="phoneHint"
-        class="input-hint"
-    >
-        格式：0123333333
-    </div>
-
-
-
-    <!-- Search -->
-
-    <button
-        id="searchButton"
-        class="search-button"
-        onclick="searchOrder()"
-    >
-        查询订单
-    </button>
-
-
-
-    <div id="result"></div>
-
-
-</div>
-
-
-
-<div class="footer">
-
-    © 2026 WU鉴名表
-
-</div>
-
-
-</div>
-
 
 
 <script>
 
+    /*
+    =====================================
+    当前语言及查询状态
+    =====================================
+    */
 
-/*
-=========================================
-Current Language
-=========================================
-*/
+    let currentLanguage = "zh";
 
-let currentLanguage = "zh";
+    let lastOrders = [];
 
-let lastOrders = null;
+    let resultState = "idle";
 
-
-
-/*
-=========================================
-Translations
-=========================================
-*/
-
-const translations = {
-
-
-    zh: {
-
-        title:
-            "订单查询",
-
-        subtitle:
-            "请输入您的姓名和手机号码查询订单状态",
-
-        name:
-            "姓名",
-
-        namePlaceholder:
-            "请输入姓名",
-
-        nameHint:
-            "无视大小写",
-
-        phone:
-            "手机号码",
-
-        phoneHint:
-            "格式：0123333333",
-
-        search:
-            "查询订单",
-
-        searching:
-            "查询中...",
-
-        enterDetails:
-            "请输入姓名和手机号码",
-
-        notFound:
-            "找不到订单，请检查姓名和手机号码",
-
-        systemError:
-            "系统暂时无法查询，请稍后再试。",
-
-        foundOne:
-            "✓ 找到 1 个订单",
-
-        foundMultiple:
-            count => `✓ 找到 ${count} 个订单`,
-
-        orderNo:
-            "订单号码",
-
-        orderDate:
-            "下单日期",
-
-        customerName:
-            "客户姓名",
-
-        orderStatus:
-            "订单状态",
-
-        trackingNo:
-            "物流单号",
-
-        shipped:
-            "已发货",
-
-        pending:
-            "尚未发货",
-
-        trackingTitle:
-            "🚚 订单追踪",
-
-        trackingInstruction:
-            "点击链接以追踪订单状态",
-
-        trackingButton:
-            "点击这里追踪订单"，
-
-        trackingWest:
-            "西马物流查询",
-
-        trackingEast:
-            "东马物流查询",
-
-        trackingRegion:
-            "请根据您的收货地区选择物流查询链接",
-
-        trackingInstruction:
-            "点击链接以追踪订单状态"
-
-},
-
-
-
-    en: {
-
-        title:
-            "Order Tracking",
-
-        subtitle:
-            "Enter your name and phone number to check your order status",
-
-        name:
-            "Name",
-
-        namePlaceholder:
-            "Enter your name",
-
-        nameHint:
-            "Not case-sensitive",
-
-        phone:
-            "Phone Number",
-
-        phoneHint:
-            "Format: 0123333333",
-
-        search:
-            "Check Order",
-
-        searching:
-            "Searching...",
-
-        enterDetails:
-            "Please enter your name and phone number",
-
-        notFound:
-            "Order not found. Please check your name and phone number.",
-
-        systemError:
-            "Unable to check your order at the moment. Please try again later.",
-
-        foundOne:
-            "✓ 1 Order Found",
-
-        foundMultiple:
-            count => `✓ ${count} Orders Found`,
-
-        orderNo:
-            "Order Number",
-
-        orderDate:
-            "Order Date",
-
-        customerName:
-            "Customer Name",
-
-        orderStatus:
-            "Order Status",
-
-        trackingNo:
-            "Tracking Number",
-
-        shipped:
-            "Shipped",
-
-        pending:
-            "Pending for Shipment",
-
-        trackingTitle:
-            "🚚 Order Tracking",
-
-        trackingInstruction:
-            "Click the link below to track your order status",
-
-        trackingButton:
-            "Track My Order"，
-
-        trackingWest:
-            "West Malaysia Tracking",
-
-        trackingEast:
-            "East Malaysia Tracking",
-
-        trackingRegion:
-            "Please select your delivery region.",
-
-        trackingInstruction:
-            "Click the link to track your order status."
-
-    }
-
-};
-
-
-
-/*
-=========================================
-Change Language
-=========================================
-*/
-
-function changeLanguage(language) {
-
-
-    currentLanguage =
-        language;
-
-
-    const t =
-        translations[language];
-
-
-    document.documentElement.lang =
-        language === "zh"
-            ? "zh-CN"
-            : "en";
-
-
-    document
-        .getElementById("pageTitle")
-        .textContent =
-        t.title;
-
-
-    document
-        .getElementById("pageSubtitle")
-        .textContent =
-        t.subtitle;
-
-
-    document
-        .getElementById("nameLabel")
-        .textContent =
-        t.name;
-
-
-    document
-        .getElementById("name")
-        .placeholder =
-        t.namePlaceholder;
-
-
-    document
-        .getElementById("nameHint")
-        .textContent =
-        t.nameHint;
-
-
-    document
-        .getElementById("phoneLabel")
-        .textContent =
-        t.phone;
-
-
-    document
-        .getElementById("phoneHint")
-        .textContent =
-        t.phoneHint;
-
-
-    document
-        .getElementById("searchButton")
-        .textContent =
-        t.search;
-
-
-
-    document
-        .getElementById("zhButton")
-        .classList.toggle(
-            "active",
-            language === "zh"
-        );
-
-
-    document
-        .getElementById("enButton")
-        .classList.toggle(
-            "active",
-            language === "en"
-        );
-
+    let isSearching = false;
 
 
     /*
-    已经查询后切换语言，
-    不需要重新查询
+    =====================================
+    中英文翻译
+    =====================================
     */
 
-    if (lastOrders) {
+    const translations = {
 
-        displayOrders(
-            lastOrders
-        );
+        zh: {
+
+            title: "订单查询",
+
+            subtitle:
+                "请输入您的姓名和手机号码查询订单状态",
+
+            name: "姓名",
+
+            namePlaceholder: "请输入姓名",
+
+            nameHint: "无视大小写",
+
+            phone: "手机号码",
+
+            phoneHint: "格式：0123333333",
+
+            search: "查询订单",
+
+            searching: "查询中...",
+
+            enterDetails:
+                "请输入姓名和正确的手机号码",
+
+            notFound:
+                "找不到订单，请检查姓名和手机号码",
+
+            systemError:
+                "系统暂时无法查询，请稍后再试。",
+
+            foundOne:
+                "✓ 找到 1 个订单",
+
+            foundMultiple:
+                count => `✓ 找到 ${count} 个订单`,
+
+            orderNo: "订单号码",
+
+            orderDate: "下单日期",
+
+            customerName: "客户姓名",
+
+            orderStatus: "订单状态",
+
+            trackingNo: "物流单号",
+
+            shipped: "已发货",
+
+            pending: "尚未发货",
+
+            unknown: "未知",
+
+            trackingTitle: "🚚 订单追踪",
+
+            trackingRegion:
+                "请根据您的收货地区选择物流查询链接",
+
+            trackingWest:
+                "西马物流查询 ↗",
+
+            trackingEast:
+                "东马物流查询 ↗",
+
+            trackingInstruction:
+                "点击对应链接，并输入物流单号查询运输状态。"
+
+        },
+
+
+        en: {
+
+            title: "Order Tracking",
+
+            subtitle:
+                "Enter your name and phone number to check your order status",
+
+            name: "Name",
+
+            namePlaceholder: "Enter your name",
+
+            nameHint: "Not case-sensitive",
+
+            phone: "Phone Number",
+
+            phoneHint: "Format: 0123333333",
+
+            search: "Check Order",
+
+            searching: "Searching...",
+
+            enterDetails:
+                "Please enter your name and a valid phone number",
+
+            notFound:
+                "Order not found. Please check your name and phone number.",
+
+            systemError:
+                "Unable to check your order at the moment. Please try again later.",
+
+            foundOne:
+                "✓ 1 Order Found",
+
+            foundMultiple:
+                count => `✓ ${count} Orders Found`,
+
+            orderNo: "Order Number",
+
+            orderDate: "Order Date",
+
+            customerName: "Customer Name",
+
+            orderStatus: "Order Status",
+
+            trackingNo: "Tracking Number",
+
+            shipped: "Shipped",
+
+            pending: "Pending for Shipment",
+
+            unknown: "Unknown",
+
+            trackingTitle: "🚚 Order Tracking",
+
+            trackingRegion:
+                "Please select your delivery region.",
+
+            trackingWest:
+                "West Malaysia Tracking ↗",
+
+            trackingEast:
+                "East Malaysia Tracking ↗",
+
+            trackingInstruction:
+                "Click the corresponding link and enter your tracking number to check the shipment status."
+
+        }
+
+    };
+
+
+    /*
+    =====================================
+    安全处理 Airtable 返回的文字
+    =====================================
+    */
+
+    function escapeHTML(value) {
+
+        return String(value ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
 
     }
 
-}
 
+    /*
+    =====================================
+    切换语言
+    =====================================
+    */
 
+    function changeLanguage(language) {
 
-/*
-=========================================
-Search
-=========================================
-*/
+        if (!translations[language]) {
+            language = "zh";
+        }
 
-async function searchOrder() {
+        currentLanguage = language;
 
+        const t = translations[language];
 
-    const t =
-        translations[currentLanguage];
+        document.documentElement.lang =
+            language === "zh" ? "zh-CN" : "en";
 
+        document.title =
+            "WU鉴名表｜" + t.title;
 
-    const name =
-        document
-            .getElementById("name")
-            .value
-            .trim();
+        document.getElementById("pageTitle")
+            .textContent = t.title;
 
+        document.getElementById("pageSubtitle")
+            .textContent = t.subtitle;
 
-    const phone =
-        document
-            .getElementById("phone")
-            .value
-            .trim();
+        document.getElementById("nameLabel")
+            .textContent = t.name;
 
+        document.getElementById("name")
+            .placeholder = t.namePlaceholder;
 
-    const result =
-        document
-            .getElementById("result");
+        document.getElementById("nameHint")
+            .textContent = t.nameHint;
 
+        document.getElementById("phoneLabel")
+            .textContent = t.phone;
 
+        document.getElementById("phoneHint")
+            .textContent = t.phoneHint;
 
-    if (!name || !phone) {
+        document.getElementById("searchButton")
+            .textContent =
+                isSearching ? t.searching : t.search;
 
+        document.getElementById("zhButton")
+            .classList.toggle(
+                "active",
+                language === "zh"
+            );
 
-        result.innerHTML = `
+        document.getElementById("enButton")
+            .classList.toggle(
+                "active",
+                language === "en"
+            );
 
-            <div class="error">
+        document.getElementById("zhButton")
+            .setAttribute(
+                "aria-pressed",
+                language === "zh"
+            );
 
-                ${t.enterDetails}
+        document.getElementById("enButton")
+            .setAttribute(
+                "aria-pressed",
+                language === "en"
+            );
 
-            </div>
+        // 保存语言选择
 
-        `;
+        try {
+            localStorage.setItem(
+                "wuLanguage",
+                language
+            );
+        } catch (error) {
+            // 浏览器禁止储存时仍可正常使用
+        }
 
+        // 切换语言后重新显示当前结果
 
-        return;
+        renderResult();
 
     }
 
 
+    /*
+    =====================================
+    查询订单
+    =====================================
+    */
 
-    result.innerHTML = `
+    async function searchOrder() {
 
-        <div style="
-            text-align:center;
-            padding:15px;
-        ">
+        if (isSearching) return;
 
-            ${t.searching}
+        const name =
+            document.getElementById("name")
+                .value.trim();
 
-        </div>
+        const phone =
+            document.getElementById("phone")
+                .value.trim()
+                .replace(/\D/g, "");
 
-    `;
+        const searchButton =
+            document.getElementById("searchButton");
 
+        lastOrders = [];
 
+        if (
+            !name ||
+            !/^\d{10,11}$/.test(phone)
+        ) {
 
-    try {
+            resultState = "enterDetails";
 
+            renderResult();
 
-        const response =
-            await fetch(
+            return;
+
+        }
+
+        isSearching = true;
+
+        resultState = "searching";
+
+        searchButton.disabled = true;
+
+        searchButton.textContent =
+            translations[currentLanguage].searching;
+
+        renderResult();
+
+        try {
+
+            const response = await fetch(
 
                 "/api/order?name=" +
 
@@ -1135,176 +801,287 @@ async function searchOrder() {
 
                 "&phone=" +
 
-                encodeURIComponent(phone)
+                encodeURIComponent(phone),
+
+                {
+                    cache: "no-store"
+                }
 
             );
 
+            const data = await response.json();
 
+            if (!response.ok || !data.success) {
 
-        const data =
-            await response.json();
+                resultState =
+                    response.status === 404
+                        ? "notFound"
+                        : "systemError";
 
+                return;
 
+            }
 
-        if (!data.success) {
+            // 支持多个订单，也兼容旧版单订单 API
 
+            const orders = Array.isArray(data.orders)
+                ? data.orders
+                : data.order
+                    ? [data.order]
+                    : [];
 
-            lastOrders = null;
+            if (orders.length === 0) {
 
+                resultState = "notFound";
 
-            result.innerHTML = `
+                return;
 
-                <div class="error">
+            }
 
-                    ${
-                        response.status === 404
-                            ? t.notFound
-                            : t.systemError
-                    }
+            lastOrders = orders;
 
-                </div>
+            resultState = "success";
 
-            `;
+        } catch (error) {
 
+            console.error(error);
 
-            return;
+            resultState = "systemError";
+
+        } finally {
+
+            isSearching = false;
+
+            searchButton.disabled = false;
+
+            searchButton.textContent =
+                translations[currentLanguage].search;
+
+            renderResult();
 
         }
 
-
-
-        lastOrders =
-            data.orders;
-
-
-
-        displayOrders(
-            data.orders
-        );
-
-
     }
-
-    catch (error) {
-
-
-        console.error(error);
-
-
-        lastOrders = null;
-
-
-        result.innerHTML = `
-
-            <div class="error">
-
-                ${t.systemError}
-
-            </div>
-
-        `;
-
-    }
-
-}
-
-
-
-/*
-=========================================
-Display Orders
-=========================================
-*/
-
-function displayOrders(orders) {
-
-
-    const t =
-        translations[currentLanguage];
-
-
-    const result =
-        document
-            .getElementById("result");
-
 
 
     /*
-    Summary
+    =====================================
+    日期处理
+    支持 DD/MM/YYYY 和 YYYY-MM-DD
+    =====================================
     */
 
-    const summary =
+    function parseOrderDate(value) {
 
-        orders.length === 1
+        const text = String(value || "").trim();
 
-        ? t.foundOne
+        let year, month, day;
 
-        : t.foundMultiple(
-            orders.length
+        const dmy = text.match(
+            /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/
         );
 
+        const iso = text.match(
+            /^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/
+        );
+
+        if (dmy) {
+
+            day = Number(dmy[1]);
+            month = Number(dmy[2]);
+            year = Number(dmy[3]);
+
+        } else if (iso) {
+
+            year = Number(iso[1]);
+            month = Number(iso[2]);
+            day = Number(iso[3]);
+
+        } else {
+
+            return null;
+
+        }
+
+        const date = new Date(
+            Date.UTC(year, month - 1, day)
+        );
+
+        if (
+            date.getUTCFullYear() !== year ||
+            date.getUTCMonth() !== month - 1 ||
+            date.getUTCDate() !== day
+        ) {
+
+            return null;
+
+        }
+
+        return date;
+
+    }
+
+
+    function formatOrderDate(value) {
+
+        const date = parseOrderDate(value);
+
+        if (!date) {
+            return String(value || "-");
+        }
+
+        const day = String(
+            date.getUTCDate()
+        ).padStart(2, "0");
+
+        const month = String(
+            date.getUTCMonth() + 1
+        ).padStart(2, "0");
+
+        const year = date.getUTCFullYear();
+
+        return `${day}/${month}/${year}`;
+
+    }
 
 
     /*
-    Build all orders
+    =====================================
+    显示当前查询状态
+    =====================================
     */
 
-    const ordersHTML =
-        orders.map(order => {
+    function renderResult() {
 
+        const t = translations[currentLanguage];
+
+        const result =
+            document.getElementById("result");
+
+        if (resultState === "idle") {
+
+            result.innerHTML = "";
+
+        } else if (resultState === "searching") {
+
+            result.innerHTML = `
+                <div class="loading">
+                    ${t.searching}
+                </div>
+            `;
+
+        } else if (resultState === "success") {
+
+            displayOrders(lastOrders);
+
+        } else {
+
+            result.innerHTML = `
+                <div class="error">
+                    ${t[resultState] || t.systemError}
+                </div>
+            `;
+
+        }
+
+    }
+
+
+    /*
+    =====================================
+    显示所有订单
+    =====================================
+    */
+
+    function displayOrders(orders) {
+
+        const t = translations[currentLanguage];
+
+        const result =
+            document.getElementById("result");
+
+        // 最新订单优先排列
+
+        const sortedOrders = [...orders].sort((a, b) => {
+
+            const dateA =
+                parseOrderDate(a.orderDate);
+
+            const dateB =
+                parseOrderDate(b.orderDate);
+
+            const timeA =
+                dateA ? dateA.getTime() : -Infinity;
+
+            const timeB =
+                dateB ? dateB.getTime() : -Infinity;
+
+            if (timeA !== timeB) {
+
+                return timeA > timeB ? -1 : 1;
+
+            }
+
+            return String(b.orderNo || "")
+                .localeCompare(
+                    String(a.orderNo || ""),
+                    undefined,
+                    { numeric: true }
+                );
+
+        });
+
+
+        const summary =
+            sortedOrders.length === 1
+                ? t.foundOne
+                : t.foundMultiple(sortedOrders.length);
+
+
+        const ordersHTML = sortedOrders.map(order => {
 
             /*
-            Status
+            订单状态
             */
+
+            const rawStatus =
+                String(order.status || "").trim();
+
+            const isShipped =
+                rawStatus === "已发货" ||
+                rawStatus.toLowerCase() === "shipped";
+
+            const isPending =
+                rawStatus === "尚未发货" ||
+                rawStatus.toLowerCase() ===
+                    "pending for shipment";
 
             let statusClass = "";
 
-            let statusText =
-                order.status;
+            let statusText = t.unknown;
 
+            if (isShipped) {
 
+                statusClass = "shipped";
 
-            if (
-                order.status === "已发货" ||
-                order.status === "Shipped"
-            ) {
+                statusText = t.shipped;
 
-                statusClass =
-                    "shipped";
+            } else if (isPending) {
 
-                statusText =
-                    t.shipped;
+                statusClass = "pending";
+
+                statusText = t.pending;
 
             }
-
-
-            else if (
-                order.status === "尚未发货" ||
-                order.status === "Pending for Shipment"
-            ) {
-
-                statusClass =
-                    "pending";
-
-                statusText =
-                    t.pending;
-
-            }
-
 
 
             /*
-            Tracking Number
+            物流单号
             */
 
             let trackingNumber = "";
 
-
-            if (
-                order.status === "已发货" &&
-                order.trackingNo
-            ) {
-
+            if (isShipped && order.trackingNo) {
 
                 trackingNumber = `
 
@@ -1315,7 +1092,7 @@ function displayOrders(orders) {
                         </div>
 
                         <div class="value">
-                            ${order.trackingNo}
+                            ${escapeHTML(order.trackingNo)}
                         </div>
 
                     </div>
@@ -1325,54 +1102,57 @@ function displayOrders(orders) {
             }
 
 
-
             /*
-            Tracking Button
-
-            只有 Shipped 才显示
+            =================================
+            西马及东马物流追踪链接
+            只有已发货订单才显示
+            =================================
             */
 
             let trackingSection = "";
 
-
-            if (
-                order.status === "已发货"
-            ) {
-
+            if (isShipped) {
 
                 trackingSection = `
 
                     <div class="tracking-section">
 
-
                         <div class="tracking-title">
-
                             ${t.trackingTitle}
-
                         </div>
-
 
                         <div class="tracking-instruction">
-
-                            ${t.trackingInstruction}
-
+                            ${t.trackingRegion}
                         </div>
 
+
+                        <!-- 西马物流 -->
 
                         <a
                             class="tracking-link"
-
                             href="http://120.79.172.107:555/"
-
                             target="_blank"
-
                             rel="noopener noreferrer"
                         >
-
-                            ${t.trackingButton}
-
+                            ${t.trackingWest}
                         </a>
 
+
+                        <!-- 东马物流 -->
+
+                        <a
+                            class="tracking-link"
+                            href="http://lsgjwl.nextsls.com/tracking/app#/tracking"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            ${t.trackingEast}
+                        </a>
+
+
+                        <div class="tracking-note">
+                            ${t.trackingInstruction}
+                        </div>
 
                     </div>
 
@@ -1381,118 +1161,58 @@ function displayOrders(orders) {
             }
 
 
-
             /*
-            Order Date
-            */
-
-            let dateDisplay =
-                order.orderDate || "-";
-
-
-            if (order.orderDate) {
-
-
-                const date =
-                    new Date(
-                        order.orderDate
-                    );
-
-
-                if (!isNaN(date)) {
-
-
-                    dateDisplay =
-                        date.toLocaleDateString(
-
-                            currentLanguage === "zh"
-                                ? "zh-MY"
-                                : "en-MY"
-
-                        );
-
-                }
-
-            }
-
-
-
-            /*
-            Individual Card
+            独立订单卡片
             */
 
             return `
 
                 <div class="order-card">
 
-
                     <div class="order-header">
 
-
                         <div class="order-number">
-
-                            ${order.orderNo}
-
+                            ${escapeHTML(order.orderNo)}
                         </div>
-
 
                         <div class="order-date">
-
                             ${t.orderDate}:
-                            ${dateDisplay}
-
+                            ${escapeHTML(
+                                formatOrderDate(order.orderDate)
+                            )}
                         </div>
 
-
                     </div>
-
 
 
                     <div class="row">
 
                         <div class="label">
-
                             ${t.customerName}
-
                         </div>
 
-
                         <div class="value">
-
-                            ${order.name}
-
+                            ${escapeHTML(order.name)}
                         </div>
 
                     </div>
 
 
-
                     <div class="row">
 
                         <div class="label">
-
                             ${t.orderStatus}
-
                         </div>
-
 
                         <div class="value">
 
-                            <span
-                                class="
-                                    status
-                                    ${statusClass}
-                                "
-                            >
-
+                            <span class="status ${statusClass}">
                                 ${statusText}
-
                             </span>
 
                         </div>
 
                     </div>
-
 
 
                     ${trackingNumber}
@@ -1505,63 +1225,60 @@ function displayOrders(orders) {
 
             `;
 
-
         }).join("");
 
 
+        result.innerHTML = `
+
+            <div class="result-summary">
+                ${summary}
+            </div>
+
+            ${ordersHTML}
+
+        `;
+
+    }
+
 
     /*
-    Show Everything
+    =====================================
+    提交表单及 Enter 查询
+    =====================================
     */
 
-    result.innerHTML = `
+    document.getElementById("searchForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            searchOrder();
+
+        });
 
 
-        <div class="result-summary">
+    /*
+    =====================================
+    恢复上一次选择的语言
+    =====================================
+    */
 
-            ${summary}
+    let savedLanguage = "zh";
 
-        </div>
+    try {
 
+        savedLanguage =
+            localStorage.getItem("wuLanguage") || "zh";
 
-        ${ordersHTML}
+    } catch (error) {
 
+        savedLanguage = "zh";
 
-    `;
+    }
 
-}
-
-
-
-/*
-=========================================
-Press Enter
-=========================================
-*/
-
-document
-    .getElementById("phone")
-    .addEventListener(
-
-        "keydown",
-
-        function(event) {
-
-            if (
-                event.key === "Enter"
-            ) {
-
-                searchOrder();
-
-            }
-
-        }
-
-    );
-
+    changeLanguage(savedLanguage);
 
 </script>
-
 
 </body>
 
